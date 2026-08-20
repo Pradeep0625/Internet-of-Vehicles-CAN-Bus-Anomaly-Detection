@@ -1,0 +1,53 @@
+# ============================================================
+# Configuration for IoV CAN Bus Anomaly Detection
+# Paper: Anomaly Detection in IoV Can Bus Traffic Using
+#        Variational Autoencoder-LSTM with Attention Mechanism
+# Author: Pradeep C, Karunya Institute of Technology and Sciences
+# ============================================================
+
+data:
+  path: "data/raw/CICIoV2024.csv"
+  features:
+    - "ID"
+    - "DATA_0"
+    - "DATA_1"
+    - "DATA_2"
+    - "DATA_3"
+    - "DATA_4"
+    - "DATA_5"
+    - "DATA_6"
+    - "DATA_7"
+  target_column: "specific_class"
+  normal_class: "BENIGN"
+  attack_classes:
+    - "DoS"
+    - "RPM"
+    - "SPEED"
+    - "STEERING_WHEEL"
+    - "GAS"
+  test_size: 0.2
+  random_state: 42
+
+model:
+  latent_dim: 3
+  lstm_units: 64
+  attention_units: 32
+  dense_units: 32
+  dropout_rate: 0.3
+  gaussian_noise: 0.1
+
+training:
+  epochs: 10
+  batch_size: 64
+  learning_rate: 0.001
+  patience: 5
+  monitor: "val_loss"
+
+evaluation:
+  threshold_percentile: 90
+
+paths:
+  model_save: "outputs/models/vae_lstm.h5"
+  history_save: "outputs/results/history.json"
+  metrics_save: "outputs/results/metrics.json"
+  plots_dir: "outputs/plots"
